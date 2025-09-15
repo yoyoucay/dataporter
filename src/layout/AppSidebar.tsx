@@ -17,7 +17,7 @@ import {
   TableIcon,
   UserCircleIcon,
 } from "../icons/index";
-import SidebarWidget from "./SidebarWidget";
+// import SidebarWidget from "./SidebarWidget";
 
 type NavItem = {
   name: string;
@@ -288,6 +288,8 @@ const AppSidebar: React.FC = () => {
     });
   };
 
+  let minio = process.env.NEX_PUBLIC_NODEENV ? (window.location.origin +process.env.NEXT_PUBLIC_MINIOSERVER) : process.env.NEXT_PUBLIC_MINIOSERVER;
+
   return (
     <aside
       className={`fixed mt-16 flex flex-col lg:mt-0 top-0 px-5 left-0 bg-white dark:bg-gray-900 dark:border-gray-800 text-gray-900 h-screen transition-all duration-300 ease-in-out z-50 border-r border-gray-200 
@@ -313,25 +315,25 @@ const AppSidebar: React.FC = () => {
             <>
               <Image
                 className="dark:hidden"
-                src="/images/logo/logo.svg"
+                src={`${minio}/assets/logo/newlogo.svg`}
                 alt="Logo"
-                width={150}
+                width={250}
                 height={40}
               />
               <Image
                 className="hidden dark:block"
-                src="/images/logo/logo-dark.svg"
+                src={`${minio}/assets/logo/newlogo.svg`}
                 alt="Logo"
-                width={150}
+                width={250}
                 height={40}
               />
             </>
           ) : (
             <Image
-              src="/images/logo/logo-icon.svg"
+              src={`${minio}/assets/logo/Logo-TESE.svg`}
               alt="Logo"
-              width={32}
-              height={32}
+              width={42}
+              height={42}
             />
           )}
         </Link>
@@ -374,7 +376,7 @@ const AppSidebar: React.FC = () => {
             </div>
           </div>
         </nav>
-        {isExpanded || isHovered || isMobileOpen ? <SidebarWidget /> : null}
+        {/* {isExpanded || isHovered || isMobileOpen ? <SidebarWidget /> : null} */}
       </div>
     </aside>
   );

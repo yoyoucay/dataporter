@@ -1,0 +1,1 @@
+export type State = [string | number | any, React.Dispatch<React.SetStateAction<any>>|any];

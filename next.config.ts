@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  reactStrictMode: false, 
+  basePath: process?.env?.NEXT_PUBLIC_BASEPATH?.slice(0,-1), // Set your desired base path
+  assetPrefix: process?.env?.NEXT_PUBLIC_BASEPATH,
   webpack(config) {
     config.module.rules.push({
       test: /\.svg$/,

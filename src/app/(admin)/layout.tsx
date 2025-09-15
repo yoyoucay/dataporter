@@ -1,10 +1,12 @@
 "use client";
 
+import LoadingModal from "@/components/ui/loading/LoadingModal";
+import { GlobalContextProvider } from "@/context/GlobalContext";
 import { useSidebar } from "@/context/SidebarContext";
 import AppHeader from "@/layout/AppHeader";
 import AppSidebar from "@/layout/AppSidebar";
 import Backdrop from "@/layout/Backdrop";
-import React from "react";
+import React, { Suspense } from "react";
 
 export default function AdminLayout({
   children,
@@ -21,11 +23,13 @@ export default function AdminLayout({
     : "lg:ml-[90px]";
 
   return (
+    <Suspense fallback={<LoadingModal open={true} />}>
     <div className="min-h-screen xl:flex">
       {/* Sidebar and Backdrop */}
       <AppSidebar />
       <Backdrop />
       {/* Main Content Area */}
+      <GlobalContextProvider>
       <div
         className={`flex-1 transition-all  duration-300 ease-in-out ${mainContentMargin}`}
       >
@@ -34,6 +38,8 @@ export default function AdminLayout({
         {/* Page Content */}
         <div className="p-4 mx-auto max-w-(--breakpoint-2xl) md:p-6">{children}</div>
       </div>
+      </GlobalContextProvider>
     </div>
+    </Suspense>
   );
 }
