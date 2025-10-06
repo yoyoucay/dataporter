@@ -1,44 +1,65 @@
 'use client';
-import { EcommerceMetrics } from "@/components/ecommerce/EcommerceMetrics";
-import React, { useState } from "react";
-import MonthlyTarget from "@/components/ecommerce/MonthlyTarget";
-import MonthlySalesChart from "@/components/ecommerce/MonthlySalesChart";
-import StatisticsChart from "@/components/ecommerce/StatisticsChart";
-import RecentOrders from "@/components/ecommerce/RecentOrders";
-import DemographicCard from "@/components/ecommerce/DemographicCard";
-import Button from "@/components/button/Button";
-import LoadingModal from "@/components/ui/loading/LoadingModal";
-export default function Ecommerce() {
+import PageBreadcrumb from "@/components/common/PageBreadCrumb";
+import ComponentCard from "@/components/common/ComponentCard";
+import DataTable from "@/components/tables/Table";
+import { DataTableProps } from "@/interface/datatable";
+import { extractFilter, getHeader, httpGet } from "@/lib/api/base";
+import { GlobalContext } from "@/context/GlobalContext";
+import { useContext, useEffect, useState } from "@/lib/utils/main";
+
+export default function Dashboard() {
+  const {header, user} = useContext(GlobalContext);
+  let configTable:DataTableProps= { data: [], columns: [] };
   const [isOpen, setIsOpen] = useState(false);
+  const [pageState, setPageState] = useState(0);
+
+  const [listData, setListData] = useState([]);
+
+  const sampleData = Array.from({ length: 100 }, (_, i) => ({
+    id: i + 1,
+    name: `Name ${i + 1}`,
+    email: `email${i + 1}@example.com`,
+    date: `2025-09-${i + 1 < 10 ? "0" + (i + 1).toString() : (i + 1).toString()}`,
+  }));
+
+  const tableColumns = [
+    { key: "id", header: "ID" },
+    { key: "name", header: "Name" },
+    { key: "email", header: "Email" },
+    { key: "date", header: "Date" },
+  ];
+
+  configTable = {
+    data: sampleData,
+    columns: tableColumns,
+  };
+
+  useEffect(() => {
+    if (pageState === 0) {
+      httpGet(extractFilter({
+        select:"*"
+      }), getHeader("16", "74", "1")).then((res) => {
+        if (res.status) {
+          console.log(res.data);
+          setListData(res.data);
+        }
+      });
+    }
+  }, [pageState]);
+
   return (
-    <div className="grid grid-cols-12 gap-4 md:gap-6">
-      <div className="col-span-12 space-y-6 xl:col-span-7">
-        <EcommerceMetrics />
-
-        <MonthlySalesChart />
+    <div>
+      <PageBreadcrumb pageTitle="List Stock SAP (Archive)" />
+      <div className="space-y-6">
+        <ComponentCard>
+          <DataTable
+            configTable={configTable}
+            pageSize={5}
+            enableDateFilter
+            dateField="date"
+          />
+        </ComponentCard>
       </div>
-
-      <div className="col-span-12 xl:col-span-5">
-        <MonthlyTarget />
-      </div>
-
-      <div className="col-span-12">
-        <StatisticsChart />
-      </div>
-
-      <div className="col-span-12 xl:col-span-5">
-        <DemographicCard />
-      </div>
-
-      <div className="col-span-12 xl:col-span-7">
-        <RecentOrders />
-      </div>
-
-      <div className="col-span-12 xl:col-span-7">
-        <Button onClick={() => setIsOpen(true)} variant="primary" fullWidth={false}> Create New Order </Button>
-      </div>
-
-      <LoadingModal open={isOpen} />
     </div>
   );
 }

@@ -8,7 +8,6 @@ import { GlobalContext } from "@/context/GlobalContext";
 
 export default function UserDropdown() {
   const { loading, user, menu } = useContext(GlobalContext);
-  console.log('user  :', user)
   const [isOpen, setIsOpen] = useState(false);
 
   function toggleDropdown(e: React.MouseEvent<HTMLButtonElement, MouseEvent>) {

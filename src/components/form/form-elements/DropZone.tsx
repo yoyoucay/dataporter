@@ -1,35 +1,55 @@
 "use client";
-import React from "react";
+import React, { useContext } from "react";
 import ComponentCard from "../../common/ComponentCard";
 import { useDropzone } from "react-dropzone";
+import Button from "@/components/ui/button/Button";
+import { ArrowDownIcon, BoxIcon } from "@/icons";
+import { fileDownload, getHeader } from "@/lib/api/base";
+import { on } from "events";
 
-const DropzoneComponent: React.FC = () => {
+const DropzoneComponent: React.FC<{
+  hasFormat?: boolean;
+  onUpload?: (files: File[]) => void; 
+  onDownload?: () => void; 
+}> = ({ hasFormat, onDownload, onUpload }) => {
+
   const onDrop = (acceptedFiles: File[]) => {
     console.log("Files dropped:", acceptedFiles);
-    // Handle file uploads here
+     if (onUpload) {
+      onUpload(acceptedFiles);
+    }
   };
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     accept: {
-      "image/png": [],
-      "image/jpeg": [],
-      "image/webp": [],
-      "image/svg+xml": [],
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [],
+      "application/vnd.ms-excel": [],
+      "text/csv": [],
     },
   });
+
   return (
     <ComponentCard title="Dropzone">
+      {hasFormat &&  (
+        <div className="flex flex-wrap items-center justify-end gap-3 mb-6">
+          <Button size="sm" variant="primary" startIcon={<ArrowDownIcon />}
+            onClick={onDownload}
+          >
+            Download Format
+          </Button>
+        </div>
+      )}
+      
       <div className="transition border border-gray-300 border-dashed cursor-pointer dark:hover:border-brand-500 dark:border-gray-700 rounded-xl hover:border-brand-500">
         <form
           {...getRootProps()}
           className={`dropzone rounded-xl   border-dashed border-gray-300 p-7 lg:p-10
-        ${
-          isDragActive
-            ? "border-brand-500 bg-gray-100 dark:bg-gray-800"
-            : "border-gray-300 bg-gray-50 dark:border-gray-700 dark:bg-gray-900"
-        }
-      `}
+                      ${isDragActive
+              ? "border-brand-500 bg-gray-100 dark:bg-gray-800"
+              : "border-gray-300 bg-gray-50 dark:border-gray-700 dark:bg-gray-900"
+            }
+                    `}
           id="demo-upload"
         >
           {/* Hidden Input */}
@@ -61,7 +81,7 @@ const DropzoneComponent: React.FC = () => {
             </h4>
 
             <span className=" text-center mb-5 block w-full max-w-[290px] text-sm text-gray-700 dark:text-gray-400">
-              Drag and drop your PNG, JPG, WebP, SVG images here or browse
+              Drag and drop your files here or browse
             </span>
 
             <span className="font-medium underline text-theme-sm text-brand-500">

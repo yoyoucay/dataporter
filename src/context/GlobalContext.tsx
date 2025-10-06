@@ -61,6 +61,7 @@ export const GlobalContextProvider = ({ children }: any) => {
   useEffect(() => {
     const initializeUser = async () => {
       if (typeof window !== 'undefined' && user == null && loading) {
+       
         const cookieValue: string | undefined = Cookies ? (Cookies.get('dtsession') ? Cookies.get('dtsession') : "") : "";
         const url = process.env.NEXT_PUBLIC_LOGIN_PAGE || '';
         if (!cookieValue && process.env.NEXT_PUBLIC_ENV === 'PRD' && !publicPage.includes(currentPage)) {
